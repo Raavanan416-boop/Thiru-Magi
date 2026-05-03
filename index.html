@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+    <title>Happy Birthday My Love ❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+</head>
+<body>
+<div id="touch-fx"></div>
+<div id="float-hearts"></div>
+<canvas id="sparkles"></canvas>
+<audio id="audio1" loop preload="auto"><source src="thirusong.mp3" type="audio/mpeg"></audio>
+<audio id="audio2" loop preload="auto"><source src="kaviraj.mp3" type="audio/mpeg"></audio>
+<button id="music-btn" class="music-btn paused"><span>🎵</span><div class="m-bars"><i></i><i></i><i></i></div></button>
+
+<!-- PAGE 1 -->
+<section id="p1" class="pg active">
+<div class="pg-in">
+  <div class="emoji-float">💝</div>
+  <h1 class="glow-title">A Special Surprise Awaits...</h1>
+  <p id="time-greet" class="sub-text"></p>
+  <div class="field"><input type="text" id="nameIn" class="gin" placeholder="Enter Your Name" maxlength="20" autocomplete="off"><div class="field-glow"></div></div>
+  <button class="rbtn" onclick="startApp()"><span>Start ❤️</span></button>
+</div>
+</section>
+
+<!-- PAGE 2 -->
+<section id="p2" class="pg">
+<div class="pg-in">
+  <div class="emoji-float">👑</div>
+  <h1 class="fancy-title">Happy Birthday ❤️</h1>
+  <h2 id="showName" class="name-glow"></h2>
+  <div class="type-box"><p id="typeText" class="typed"></p><span class="caret">|</span></div>
+  <div class="hr-row"><span>💕</span><span>💖</span><span>💕</span></div>
+  <button class="rbtn" onclick="go(3)"><span>Next Surprise 🎁</span></button>
+</div>
+</section>
+
+<!-- PAGE 3: GIFTS -->
+<section id="p3" class="pg">
+<div class="pg-in gift-page-in">
+  <h1 class="glow-title">Special Gifts For You 🎁</h1>
+  <p class="sub-text">Tap a gift box to reveal your surprise!</p>
+
+  <!-- CONTENT PANELS (appear ABOVE boxes) -->
+  <div class="gift-reveal" id="gReveal1">
+    <h3 class="reveal-title">Our Precious Moments 📸</h3>
+    <div class="reveal-card">
+      <div class="reveal-slider" id="photoSlider">
+        <div class="rslide active-s"><img src="lover.jpeg" alt="Memory 1"><p class="rslide-cap">Our First Memory 💕</p></div>
+        <div class="rslide"><img src="thirumagi.jpeg" alt="Memory 2"><p class="rslide-cap">Together Forever 💖</p></div>
+        <div class="rslide"><img src="magithiru.jpeg" alt="Memory 3"><p class="rslide-cap">My Favorite Day 🌹</p></div>
+      </div>
+      <div class="reveal-nav">
+        <button class="rnav-btn" onclick="slide('photo',-1)">← Prev</button>
+        <span class="rnav-dots" id="photoDots"><i class="rdot on"></i><i class="rdot"></i><i class="rdot"></i></span>
+        <button class="rnav-btn" onclick="slide('photo',1)">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="gift-reveal" id="gReveal2">
+    <h3 class="reveal-title">Secret Moments 🎬</h3>
+    <div class="reveal-card">
+      <div class="reveal-slider reveal-slider-vid" id="vidSlider">
+        <div class="rslide active-s"><div class="container-video"><video id="v1" controls playsinline webkit-playsinline preload="metadata"><source src="./lovervideo.mp4" type="video/mp4">Your browser does not support video.</video></div><p class="rslide-cap">Our Special Moment 💫</p></div>
+        <div class="rslide"><div class="container-video"><video id="v2" controls playsinline webkit-playsinline preload="metadata"><source src="./magi.mp4" type="video/mp4">Your browser does not support video.</video></div><p class="rslide-cap">Forever & Always 💝</p></div>
+      </div>
+      <div class="reveal-nav">
+        <button class="rnav-btn" onclick="slide('vid',-1)">← Prev</button>
+        <span class="rnav-dots" id="vidDots"><i class="rdot on"></i><i class="rdot"></i></span>
+        <button class="rnav-btn" onclick="slide('vid',1)">Next →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GIFT BOXES (below content) -->
+  <div class="gifts">
+    <div class="gwrap" id="gw1" onclick="toggleGift(1)">
+      <div class="gbox"><div class="glid"><div class="gbow"></div></div><div class="gbody"><div class="grv"></div><div class="grh"></div></div></div>
+      <p class="gtag">Open Me 💖</p>
+    </div>
+    <div class="gwrap gwrap-alt" id="gw2" onclick="toggleGift(2)">
+      <div class="gbox"><div class="glid"><div class="gbow"></div></div><div class="gbody"><div class="grv"></div><div class="grh"></div></div></div>
+      <p class="gtag">Secret Moments 🎥</p>
+    </div>
+  </div>
+
+  <button class="rbtn mt15" onclick="go(4)"><span>Next Page 🔒</span></button>
+</div>
+</section>
+
+<!-- PAGE 4: SECRET LOCK -->
+<section id="p4" class="pg">
+<div class="pg-in">
+  <div class="lock-icon" id="lockIcon">🔒</div>
+  <h1 class="glow-title">Secret Message 💌</h1>
+  <p class="sub-text">Enter the secret password to unlock</p>
+   <p class="sub-text">Will I call you like that?🤔</p>
+  <div class="field"><input type="text" id="lockPass" class="gin" placeholder="Enter Password..." maxlength="20" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false"><div class="field-glow"></div></div>
+  <button class="rbtn" onclick="tryUnlock()"><span>Unlock 🔓</span></button>
+  <p id="lockHint" class="lock-hint"></p>
+  <div id="secretMsg" class="secret-msg hidden">
+    <div class="secret-inner">
+      <h2>💌 My Secret For You</h2>
+      <p>Every love story is beautiful, but ours is my favorite. You are the poem I never knew how to write, and the song I never knew how to sing. I love you more than words could ever express. You are my today and all of my tomorrows. ❤️</p>
+      <div class="hr-row"><span>💕</span><span>💖</span><span>💝</span><span>💖</span><span>💕</span></div>
+    </div>
+  </div>
+  <button class="rbtn mt15" onclick="go(5)" id="lockNext" style="display:none"><span>Love Book 📖</span></button>
+</div>
+</section>
+
+<!-- PAGE 5: BOOK (Dynamic Render - No Duplicates) -->
+<section id="p5" class="pg">
+<div class="pg-in book-in">
+  <h1 class="glow-title">Our Love Story 📖</h1>
+  <div class="bk-viewport" id="bkViewport">
+    <!-- Open book spread -->
+    <div class="bk-spread" id="bkSpread">
+      <!-- Left page -->
+      <div class="bk-page bk-page-left" id="bkLeft">
+        <div class="bk-page-inner" id="bkLeftInner"></div>
+        <span class="bk-pg-num bk-pg-left-num" id="bkLeftNum"></span>
+      </div>
+      <!-- Spine -->
+      <div class="bk-spine"></div>
+      <!-- Right page -->
+      <div class="bk-page bk-page-right" id="bkRight">
+        <div class="bk-page-inner" id="bkRightInner"></div>
+        <span class="bk-pg-num bk-pg-right-num" id="bkRightNum"></span>
+      </div>
+    </div>
+  </div>
+  <div class="bk-controls">
+    <button class="bk-nav-btn" id="bkPrev" onclick="bookNav(-1)">← Prev</button>
+    <span class="bk-counter" id="bkCounter">Cover</span>
+    <button class="bk-nav-btn" id="bkNext" onclick="bookNav(1)">Next →</button>
+  </div>
+  <p class="hint">👆 Tap pages or use buttons • Swipe on mobile</p>
+  <button class="rbtn mt10" onclick="go(6)"><span>Love Meter 💖</span></button>
+</div>
+</section>
+
+<!-- PAGE 6: LOVE METER -->
+<section id="p6" class="pg">
+<div class="pg-in">
+  <div class="emoji-float">💖</div>
+  <h1 class="glow-title">Love Level 💖</h1>
+  <p class="sub-text">Tap the button to fill our love meter!</p>
+  <div class="meter-wrap">
+    <div class="meter-bar"><div class="meter-fill" id="meterFill"><span id="meterPct">0%</span></div></div>
+    <div class="meter-label">Love Level</div>
+  </div>
+  <button class="rbtn love-tap-btn" id="loveTapBtn" onclick="tapLove()"><span>Tap For Love ❤️</span></button>
+  <div id="loveSurprise" class="love-surprise hidden">
+    <div class="emoji-float">🥰</div>
+    <h2 class="fancy-title">Our Love is Infinite! 💕</h2>
+    <p class="typed">You are the best thing that ever happened to me. My heart beats only for you, today, tomorrow, and forever. I love you beyond measure! ❤️✨</p>
+    <div class="hr-row"><span>💕</span><span>💖</span><span>💝</span><span>💖</span><span>💕</span></div>
+  </div>
+  <button class="rbtn mt15" onclick="go(7)" id="meterNext" style="display:none"><span>Make a Wish 🌟</span></button>
+</div>
+</section>
+
+<!-- PAGE 7: WISH -->
+<section id="p7" class="pg">
+<div class="pg-in">
+  <div class="stars-row"><span>⭐</span><span>🌟</span><span>✨</span><span>🌟</span><span>⭐</span></div>
+  <h1 class="glow-title">Make a Wish 🌠</h1>
+  <p class="sub-text">Close your eyes, think of something beautiful...</p>
+  <div class="field"><textarea id="wishIn" class="gin wish-ta" placeholder="Type your wish..." rows="3" maxlength="200"></textarea><div class="field-glow"></div></div>
+  <button id="wishBtn" class="rbtn" onclick="sendWish()"><span>Send Wish 💌</span></button>
+  <div id="wishOk" class="wish-ok hidden">
+    <div class="emoji-float">🌠</div>
+    <p class="result-t">Your wish will come true ✨</p>
+    <div class="sparkle-row"><span>✦</span><span>✧</span><span>✦</span><span>✧</span><span>✦</span></div>
+    <p class="redir-t">Preparing your final surprise...</p>
+  </div>
+</div>
+</section>
+
+<!-- PAGE 8: CAKE + FAKE END + REAL SURPRISE -->
+<section id="p8" class="pg">
+<div class="pg-in cake-in">
+  <h1 id="cakeH" class="glow-title">🎂 Time to Celebrate! 🎂</h1>
+  <p id="cakeHint" class="sub-text">🕯️ Tap candles or blow to put them out!</p>
+  <button id="micBtn" class="rbtn mic-btn" onclick="startMicBlow()"><span>🎤 Blow Candles</span></button>
+  <div class="cake-stage" id="cakeStage">
+    <div class="candles" id="candles">
+      <div class="cu" onclick="blowOne(0)"><div class="fl" id="f0"><div class="fc"></div></div><div class="cs"></div></div>
+      <div class="cu" onclick="blowOne(1)"><div class="fl" id="f1"><div class="fc"></div></div><div class="cs"></div></div>
+      <div class="cu" onclick="blowOne(2)"><div class="fl" id="f2"><div class="fc"></div></div><div class="cs"></div></div>
+      <div class="cu" onclick="blowOne(3)"><div class="fl" id="f3"><div class="fc"></div></div><div class="cs"></div></div>
+      <div class="cu" onclick="blowOne(4)"><div class="fl" id="f4"><div class="fc"></div></div><div class="cs"></div></div>
+    </div>
+    <div class="ck" id="ck">
+      <div class="ckt"><div class="frost"></div><div class="drip" style="left:12%"></div><div class="drip" style="left:30%"></div><div class="drip" style="left:50%"></div><div class="drip" style="left:68%"></div><div class="drip" style="left:85%"></div></div>
+      <div class="ckm"><div class="ckd">❤ ❤ ❤ ❤ ❤</div></div>
+      <div class="ckb"><div class="ckd">✦ ✦ ✦ ✦ ✦</div></div>
+      <div class="ckp"></div>
+    </div>
+  </div>
+  <div id="swipeZone" class="swipe-z hidden"><p>👆 Swipe to cut the cake!</p><div class="sw-bar"><div class="sw-fill" id="swFill"></div></div></div>
+
+  <!-- Celebration -->
+  <div id="celeb" class="celeb hidden">
+    <div class="celeb-in">
+      <h1 class="final-msg">Once again Happy Birthday<br>My Love ❤️</h1>
+      <p id="finalN" class="final-n"></p>
+      <div class="hr-row"><span>💕</span><span>💖</span><span>💝</span><span>💖</span><span>💕</span></div>
+    </div>
+  </div>
+
+  <!-- Fake Ending -->
+  <div id="fakeEnd" class="fake-end hidden">
+    <p class="fake-text" id="fakeText">That's it...</p>
+  </div>
+
+  <!-- REAL Final Surprise -->
+  <div id="realEnd" class="real-end hidden">
+    <div class="real-in">
+      <div class="emoji-float">💝</div>
+      <h1 class="fancy-title">Wait… one more surprise ❤️</h1>
+      <p class="typed final-love">I love you forever 💖<br><br>You are not just my love, you are my life. Every heartbeat, every breath — it's all for you. Thank you for being born into this world and making my life beautiful beyond words. ❤️✨</p>
+      <div class="hr-row"><span>💕</span><span>💖</span><span>💝</span><span>💖</span><span>💕</span></div>
+      <p id="realEndName" class="name-glow"></p>
+    </div>
+  </div>
+
+  <canvas id="confettiC"></canvas>
+  <div id="balloonBox" class="balloon-box"></div>
+</div>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
